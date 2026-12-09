@@ -4,11 +4,12 @@ Astro 纯静态站点，使用 Keystatic 在本地编辑内容。整站采用 Ta
 
 ## 本地运行
 
-使用 Node.js >=22.22.0 和 pnpm：
+工具版本由 [`mise.toml`](mise.toml) 固定。在仓库根目录运行：
 
 ```sh
-pnpm install
-pnpm dev
+mise install
+mise exec -- pnpm install --frozen-lockfile
+mise exec -- pnpm dev
 ```
 
 首页：<http://127.0.0.1:4321/>；本地编辑器：<http://127.0.0.1:4321/keystatic>。Keystatic 在开发环境写入本地文件，保存后刷新页面即可查看内容变化。
@@ -39,7 +40,16 @@ Banner 内容由首页单例管理，按列表顺序展示，可启用/停用，
 
 ## 视觉与交互维护
 
-- `src/styles.css` 是唯一主题入口：语义颜色、字体、容器、正文和粒子舞台样式集中于此。明暗仅通过 `prefers-color-scheme` 切换，无手动开关或持久化主题状态。Tailwind 显式扫描 `src/`，组件配置及路径别名见 `components.json`、`tsconfig.json`。
+[`DESIGN.md`](DESIGN.md) 是待评审的设计初稿，记录明暗色板、字号、间距与组件用法。修改初稿后重新校验和导出：
+
+```sh
+mise run design:lint
+mise run tokens:export
+```
+
+导出任务将 Tailwind CSS v4 的 `@theme` 令牌输出到终端。评审确认后，接入时由 `src/styles.css` 将导出值映射到站点的语义颜色变量。
+
+- `src/styles.css` 是现行主题入口：语义颜色、字体、容器、正文和粒子舞台样式集中于此。明暗仅通过 `prefers-color-scheme` 切换，无手动开关或持久化主题状态。Tailwind 显式扫描 `src/`，组件配置及路径别名见 `components.json`、`tsconfig.json`。
 - `src/components/ui/` 只引入 Button、Sheet；静态页面复用 `buttonVariants`，不为普通链接水合。`ServiceCard.astro`、`PostCard.astro` 共用于首页和列表页，无封面时不生成空媒体框。
 - `HeroParticles.tsx` 管理系统偏好、手机简化、DPR 上限与当前页暂停；原始引擎位于 `src/components/react-bits/Particles.tsx`，文件顶部保留 React Bits 来源。只在首页加载，离屏和后台停止调度；减少动态时显示静态画面，WebGL2 或 JavaScript 不可用时保留可读文字和真实入口。
 - 手机导航由 `MobileMenu.tsx` 渐进增强：原生 details 提供无 JS/慢 JS 导航，水合后使用 Radix Sheet，支持 Escape、焦点约束和返回；桌面导航为普通链接。

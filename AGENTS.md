@@ -43,7 +43,8 @@ pnpm preview       # 本地预览构建结果，需先 build
 
 ## Runtime/Tooling Preferences
 
-- 使用 Node.js 和 pnpm；当前锁定的 Astro 7.4.0 要求 Node.js `>=22.22.0`，项目未固定 pnpm 版本。
+- `mise.toml` 固定 Node.js、pnpm 和 `@google/design.md` CLI 版本；在仓库根目录运行 `mise install`。
+- `DESIGN.md` 维护设计初稿的令牌与规范。修改后运行 `mise run design:lint`，用 `mise run tokens:export` 查看 Tailwind CSS v4 输出。
 - 提交锁文件、内容和图片；不要提交 `node_modules/`、`dist/`、`.astro/` 或真实 `.env` 密钥。
 
 ## Testing & QA

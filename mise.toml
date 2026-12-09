@@ -1,0 +1,12 @@
+[tools]
+node = "26.14.0"
+pnpm = "12.25.1"
+"npm:@google/design.md" = "0.4.0"
+
+[tasks."design:lint"]
+description = "Validate DESIGN.md"
+run = "design.md lint DESIGN.md"
+
+[tasks."tokens:export"]
+description = "Print DESIGN.md tokens as Tailwind CSS v4"
+run = "design.md export --format css-tailwind DESIGN.md"
